@@ -40,12 +40,37 @@ main{max-width:520px;margin:0 auto;padding:28px 18px 40px}
 .mapcard svg{display:block;width:100%;height:auto}
 .mapcard path{fill:#efeef2;stroke:#111;stroke-width:1.2}
 .mapcard path.on{fill:url(#holo)}
+.mapcard path{cursor:pointer;transition:fill .15s,stroke-width .15s}
+.mapcard path:hover,.mapcard path.sel{stroke-width:3;stroke:#111}
+.mapcard path.sel{fill:#111}
+.mapcard path.on.sel{fill:#d6bdf0}
+.mapbox{position:relative}
+.tip{position:absolute;pointer-events:none;background:#fff;border:2.5px solid #111;border-radius:12px;box-shadow:3px 3px 0 #111;padding:6px 12px;font-size:15px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .12s;transform:translate(-50%,calc(-100% - 12px))}
+.info{margin:10px 0 0;text-align:center;font-size:16px;min-height:1.5em}
+.info b{font-weight:700}
+.hint{opacity:.65;font-size:14px}
 footer{text-align:center;font-size:13px;margin-top:22px;opacity:.7}
 </style>
 <section class="mapcard" aria-label="States we've shipped to">
 <h2>Shipped to {{N}} states and counting</h2>
 <p>{{O}} orders across the US so far</p>
-<svg viewBox="0 0 975 610" role="img" aria-label="US map with the {{N}} states Spare Pulls has shipped to filled in"><defs><linearGradient id="holo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="975" y2="610"><stop offset="0" stop-color="#fbd3ae"/><stop offset=".25" stop-color="#f4e8a6"/><stop offset=".5" stop-color="#b6e8da"/><stop offset=".72" stop-color="#bcd4f2"/><stop offset="1" stop-color="#f6bcd5"/></linearGradient></defs>{{PATHS}}</svg>
+<div class="mapbox" id="mapbox"><svg id="usmap" viewBox="0 0 975 610" role="img" aria-label="US map with the {{N}} states Spare Pulls has shipped to filled in"><defs><linearGradient id="holo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="975" y2="610"><stop offset="0" stop-color="#fbd3ae"/><stop offset=".25" stop-color="#f4e8a6"/><stop offset=".5" stop-color="#b6e8da"/><stop offset=".72" stop-color="#bcd4f2"/><stop offset="1" stop-color="#f6bcd5"/></linearGradient></defs>{{PATHS}}</svg><div class="tip" id="tip"></div></div>
+<p class="info" id="info"><span class="hint">Tap or hover a state to see its orders</span></p>
 </section>
 <footer>Thanks for supporting Spare Pulls!</footer>
-</main></body></html>
+</main><script>
+{
+const svg=document.getElementById('usmap'),tip=document.getElementById('tip'),info=document.getElementById('info'),box=document.getElementById('mapbox');
+let sel=null;
+const msg=p=>{const n=+p.dataset.c;return n?n+' order'+(n>1?'s':'')+' shipped':'No orders yet, could you be first?'};
+function place(p,e){const r=box.getBoundingClientRect();let x,y;if(e&&e.clientX!=null){x=e.clientX-r.left;y=e.clientY-r.top}else{const b=p.getBoundingClientRect();x=b.left+b.width/2-r.left;y=b.top+b.height/2-r.top}
+tip.textContent=p.dataset.n+': '+(+p.dataset.c||0);x=Math.max(tip.offsetWidth/2+4,Math.min(r.width-tip.offsetWidth/2-4,x));tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1}
+function choose(p){if(sel)sel.classList.remove('sel');sel=p;p.classList.add('sel');info.textContent='';const b=document.createElement('b');b.textContent=p.dataset.n;info.append(b,': '+msg(p))}
+svg.addEventListener('pointermove',e=>{const p=e.target.closest('path');if(p&&e.pointerType==='mouse')place(p,e);else if(!p)tip.style.opacity=0});
+svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
+svg.addEventListener('click',e=>{const p=e.target.closest('path');if(p){choose(p);place(p,e)}});
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('path')){e.preventDefault();choose(e.target);place(e.target)}});
+svg.addEventListener('focusin',e=>{if(e.target.matches('path'))place(e.target)});
+}
+</script>
+</body></html>
