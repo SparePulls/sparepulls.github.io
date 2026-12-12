@@ -53,6 +53,37 @@ main{max-width:520px;margin:0 auto;padding:28px 18px 40px}
 .mapcard path.lead{stroke-width:3}
 footer{text-align:center;font-size:13px;margin-top:22px;opacity:.7}
 </style>
+<style>
+.join{margin-top:28px;border:3px solid #111;border-radius:20px;background:linear-gradient(120deg,#d6bdf0,#f6bcd5 55%,#fbd3ae);box-shadow:4px 5px 0 #111;padding:18px 16px}
+.join h2{margin:0;font-size:22px;font-weight:700;text-align:center}
+.join p{margin:2px 0 12px;text-align:center;font-size:15px}
+.join form{display:grid;gap:10px}
+.join input{width:100%;min-height:50px;font:16px Fredoka,system-ui,sans-serif;padding:10px 14px;border:3px solid #111;border-radius:14px;background:#fff;color:#111}
+.join input:focus{outline:3px solid #8f6ad8;outline-offset:2px}
+.join button{min-height:52px;font:600 18px Fredoka,system-ui,sans-serif;border:3px solid #111;border-radius:14px;background:#111;color:#fff;cursor:pointer;box-shadow:3px 4px 0 #6b4fa0}
+.join button:active{transform:translate(2px,3px);box-shadow:1px 1px 0 #6b4fa0}
+.join .msg{margin:10px 0 0;text-align:center;font-weight:600;min-height:1.4em}
+</style>
+<section class="join" aria-labelledby="join-h">
+<h2 id="join-h">Join the Spare Pulls list</h2>
+<p>Drop alerts, Rip It Good Tuesday reminders and subscriber-only extras.</p>
+<form id="join">
+<input id="j-name" name="name" type="text" autocomplete="given-name" placeholder="First name (optional)" aria-label="First name">
+<input id="j-email" name="email" type="email" required autocomplete="email" placeholder="Your email" aria-label="Email">
+<button type="submit">Sign me up</button>
+</form>
+<p class="msg" id="j-msg" role="status"></p>
+</section>
+<script>
+{
+const f=document.getElementById('join'),m=document.getElementById('j-msg');
+f.addEventListener('submit',async e=>{e.preventDefault();const em=document.getElementById('j-email').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Please enter a valid email.';return}
+const b=f.querySelector('button');b.disabled=true;m.textContent='Signing you up…';
+const d=new URLSearchParams();d.append('entry.1962495695',em);d.append('entry.871171730',document.getElementById('j-name').value.trim());
+try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSduOuTxBzwuJ8sMixSwtD9P4G7nUZtZtKaiZoAvlbVoQuJ6xg/formResponse',{method:'POST',mode:'no-cors',body:d});f.reset();m.textContent="You're on the list! Thanks for joining."}catch(err){m.textContent='That didn\u2019t go through. Please try again.'}
+b.disabled=false});
+}
+</script>
 <section class="mapcard" aria-label="States we've shipped to">
 <h2>Shipped to 16 states and counting</h2>
 <p>22 orders across the US so far</p>
