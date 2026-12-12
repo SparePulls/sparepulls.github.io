@@ -49,11 +49,14 @@ main{max-width:520px;margin:0 auto;padding:28px 18px 40px}
 .info{margin:10px 0 0;text-align:center;font-size:16px;min-height:1.5em}
 .info b{font-weight:700}
 .hint{opacity:.65;font-size:14px}
+.mapcard p.top{display:table;margin:4px auto 8px;padding:4px 14px;border:2.5px solid #111;border-radius:999px;background:linear-gradient(100deg,#fbd3ae,#f4e8a6);font-weight:600;font-size:15px;box-shadow:2px 3px 0 #111}
+.mapcard path.lead{stroke-width:3}
 footer{text-align:center;font-size:13px;margin-top:22px;opacity:.7}
 </style>
 <section class="mapcard" aria-label="States we've shipped to">
 <h2>Shipped to {{N}} states and counting</h2>
 <p>{{O}} orders across the US so far</p>
+<p class="top">{{TOP}}</p>
 <div class="mapbox" id="mapbox"><svg id="usmap" viewBox="0 0 975 610" role="img" aria-label="US map with the {{N}} states Spare Pulls has shipped to filled in"><defs><linearGradient id="holo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="975" y2="610"><stop offset="0" stop-color="#fbd3ae"/><stop offset=".25" stop-color="#f4e8a6"/><stop offset=".5" stop-color="#b6e8da"/><stop offset=".72" stop-color="#bcd4f2"/><stop offset="1" stop-color="#f6bcd5"/></linearGradient></defs>{{PATHS}}</svg><div class="tip" id="tip"></div></div>
 <p class="info" id="info"><span class="hint">Tap or hover a state to see its orders</span></p>
 </section>
